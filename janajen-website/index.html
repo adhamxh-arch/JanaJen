@@ -1,0 +1,964 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>For Janajen</title>
+<meta name="claude:search" content="A birthday website in dark red that scrolls from top to bottom: an opening cover, day counters, a song, white photo frames with captions, a memory timeline, a glass jar of paper notes with 100 reasons, a letter that lights up word by word and a fireworks ending.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<script>
+/* =====================================================================
+   EDIT HERE. Everything you can change is in this block, and you never need to touch anything below it.
+   Change only the words between the "quotes" (or between the ` marks for the letter).
+   Do not delete a comma, a quote or a bracket. Photos, captions, memories, your letter, the jar notes and every
+   heading on the page are all below.
+   Photos: put photo1.jpg, photo2.jpg ... in the same folder as this file.
+   Song:   put song.mp3 in the same folder.
+   ===================================================================== */
+const CONTENT = {
+  songFile: "song.mp3",
+
+
+  /* Every other word on the page. Write \n where you want a new line. */
+  text: {
+    birthday:     "Happy 19th birthday",
+    timeTitle:    "Our Clock",
+    songTitle:    "Apocalypse",
+    songBy:       "Our song · Cigarettes After Sex",
+    lilyCaption:  "all the lillies for the bd girl",
+    photosTitle:  "Us",
+    memoriesTitle:"Memories",
+    reasonsTitle: "Reasons why I love you",
+    reasonsHint:  "Tap the jar",
+    letterTitle:  "My letter For You",
+    endEyebrow:   "The whole world has fireworks on your day",
+    endTitle:     "Happy 19th,\nJanajen"
+  },
+
+  /* The three clocks. Each one counts years, months, weeks, days, hours, minutes and seconds. */
+  counters: [
+    { title: "Days of you", date: "2007-12-27" },
+    { title: "Days of us", date: "2023-03-14" }
+  ],
+
+  /* pos = which part of the photo stays in the frame, for example "50% 30%" shows more of the top. */
+  photos: [
+    { src: "photo1.jpg", caption: "10/3/2025", pos: "50% 50%" },
+    { src: "photo2.jpg", caption: "16/5/2023", pos: "50% 50%" },
+    { src: "photo3.jpg", caption: "6/4/2025", pos: "50% 45%" },
+    { src: "photo4.jpg", caption: "22/5/2024", pos: "50% 55%" },
+    { src: "photo5.jpg", caption: "11/2/2024", pos: "50% 60%" },
+    { src: "photo6.jpg", caption: "13/11/2025", pos: "50% 55%" }
+  ],
+
+  memories: [
+    { date: "18 January 2023",      title: "Our first date",   text: "I still remember it like it was yesterday, and I can’t explain how grateful I am to fate for making us meet on this day without even planning. I still remember every place we walked in, every single convo, every quiet whisper, every little laugh that felt so effortless in the moment. I went home so happy after that day, carrying that feeling with me like something warm and rare, but I never imagined that would lead us to where we are now. I never thought that one day I would have that much love for you, a love that grew quietly and then became the center of everything in me. Now I can’t imagine my life without you, not a single day feels complete unless it touches you in some way. I'm only thinking about the day I will get to sleep every night holding you between my arms, feeling your breathing slow down next to mine, the day we will spend every second of it with each other and not having to say goodbye anymore, no more counting down the hours or watching the clock tick away our time. I keep picturing the day when we get to have a goodnight kiss instead of just a phone call, when goodnight isn't just a voice through a screen or a message before drifting off, honestly I would kill to have that with you honey, because being this close yet so far makes every moment with you feel even heavier and sweeter at the same time. But I promise you that I will do whatever it takes to make that real, I’ll work for it, wait for it, build toward it, and never stop pushing until that life is right in front of us. I promise to keep loving you till the last day of my life, through every high and every hard day, and I promise to love you till we share a life together so I could love her the same way I love you deeply, with the same devotion, patience, and everything I have  ." },
+    { date: "14 March 2023", title: "Where it all started",   text: "I'm not kidding by saying i never thought that it's gonna be that pretty, I mean it's been almost 4 years now, and I can't unlove such an amazing girl like you. I can't imagine how my life would be without you having my back at every step , supporting me and encouraging me and pushing me to become the best version of myself, saying all these pretty words that make me want to be better for you , you really make me a better person , i still remember those late night walks after Arabic lecture , those nights when we didn't thought about anything except being together, cant wait till the next Wednesday to see each other again , filled with stories wanting to talk about it with each other , i swear i loved it , listening to you talking with passion in every word , i would do anything to see you like this , it went too smooth after those days , the second i asked you if you were worried about me and u couldn't answer it , i knew that u have feelings for me , but never guessed all of this , all this days together , all that love we have for each others , all this memories we share , it feels like i won the lottery, having such a sweet girl like u who is 10/10 from every side and in everything she do, what a dream, pulling the prettiest girl in the world (You) was the best thing i have ever done in my life, getting to have u between my arms is just so heart warming, holding your hand in the cold nights, kissing till we cant catch our breath , sharing a lot of moments that we will never forget, and don't get me start talking about how your cook amazingly taste like a piece of heaven, but , your food is not the only thing that taste good, your lips taste way more better, those glowing shiny lips of yours who i cant stand still without having them between mines, so heart warming, i will never forget how it feels to kiss you, to have you sleeping between my arms like its the safest place for you, resting your head on my chest, trying not to breath too much so i don't wake you up,see those little memories what really made realize that I'm so lucky to have you in my life, doing my best not to lose you, hoping that we stay together forever to celebrate this day every day." }
+  ],
+
+  /* The notes in the jar. Each tap pulls out a different one. Add, remove or rewrite any of them. */
+  reasons: [
+    "Because you make my ordinary days feel special.",
+    "Because your smile is my favourite way to start a day.",
+    "Because with you, silence is never awkward.",
+    "Because you laugh at my silly jokes, even the bad ones.",
+    "Because you make me want to be a better person.",
+    "Because home feels like wherever you are.",
+    "Because you listen like what I say matters.",
+    "Because you're beautiful even when you're not trying.",
+    "Because you turn bad days into a beautiful ones.",
+    "Because you remember the little things.",
+    "Because your kindness is real.",
+    "Because you make me laugh when I need it most.",
+    "Because you're my favorite person to tell everything to.",
+    "Because you make plain Tuesdays feel like holidays.",
+    "Because your voice is my favorite sound.",
+    "Because you believe in me.",
+    "Because you make the world a little softer.",
+    "Because I never get tired of looking at you.",
+    "Because you're brave in quiet ways.",
+    "Because you're easy to love and impossible to forget.",
+    "Because your lips are my favorite taste.",
+    "Because you turn small moments into memories.",
+    "Because you're my calm after a loud day.",
+    "Because you care about me so genuinely.",
+    "Because you make me feel understood.",
+    "Because only a look from your eyes can make the happiest person alive.",
+    "Because your hugs feel like exactly the right place.",
+    "Because you're cute when you're sleepy.",
+    "Because you're cute when you're annoyed.",
+    "Because you make me smile at my phone like a fool.",
+    "Because I like who I am when I'm with you.",
+    "Because the way you say my name is my favorite way.",
+    "Because you make me feel lucky every single day.",
+    "Because you're stronger than you think.",
+    "Because you're gentle with the people you love.",
+    "Because you make even boring plans fun.",
+    "Because every song sounds better when you're next to me.",
+    "Because our song will always sound like you.",
+    "Because I'd pick you in every version of every year.",
+    "Because you're smart in a way that makes me curious.",
+    "Because you're the best notification I get .",
+    "Because you make me braver.",
+    "Because you're my favorite hello and my hardest goodbye.",
+    "Because your laugh is contagious.",
+    "Because you make me feel like the luckiest person in the room.",
+    "Because you're real, and I love that.",
+    "Because you give good advice, even when I don't ask.",
+    "Because you love me loudly and quietly.",
+    "Because there's no one I'd rather get lost with.",
+    "Because you make the rain feel cozy.",
+    "Because you make me want to take more photos.",
+    "Because you make time fly, then slow down just for me.",
+    "Because you make me feel at peace.",
+    "Because you have the sweetest way of caring.",
+    "Because you make the future feel exciting.",
+    "Because 18 Jan 2023 was the best day I never planned.",
+    "Because our first date was the best yes of my life.",
+    "Because you're the prettiest person in the whole world.",
+    "Because you can make me smile with just a look.",
+    "Because I'm proud to know you.",
+    "Because you make small talk feel like big talk.",
+    "Because you care about the details of my day.",
+    "Because you make me want to say yes to everything.",
+    "Because you're the first person I want to tell good news to.",
+    "Because you're the person I want near when the news is bad.",
+    "Because you make even silence feel like a conversation.",
+    "Because you're the plot twist I'm most grateful for.",
+    "Because you hold my hand like you mean it.",
+    "Because your eyes say what words can't.",
+    "Because you're warm in all the ways that count.",
+    "Because you make cold nights feel short.",
+    "Because you light up a room without trying.",
+    "Because I can be silly with you.",
+    "Because I can be myself with you.",
+    "Because you've never made me feel small.",
+    "Because you make my heart go quiet and loud at the same time.",
+    "Because you're the best kind of different.",
+    "Because you support me.",
+    "Because you have the sweetest smile I have ever seen.",
+    "Because every day with you feels like a gift.",
+    "Because you are my favourite memories.",
+    "Because I can't wait to have you all for myself.",
+    "Because you make me feel chosen.",
+    "Because you have a beautiful mind.",
+    "Because you make coffee dates feel like movies.",
+    "Because you're the calm in my chaos.",
+    "Because you make me feel like I belong.",
+    "Because a text from you can fix my whole day.",
+    "Because you make hard days softer.",
+    "Because you keep getting more wonderful every day.",
+    "Because I'm grateful for you more than I can say.",
+    "Because you're my favourite person, and that's just a fact.",
+    "Because you're everything I didn't know I was looking for.",
+    "Because loving you is the best thing I've ever done.",
+    "Because you make me laugh at the smallest things.",
+    "Because you make even the quiet moments feel full.",
+    "Because you're my best friend and my favourite adventure.",
+    "Because you make me feel like I'm exactly where I should be.",
+    "Because you're you.",
+    "Because I could write a hundred more, and it will never be enough."
+  ],
+
+  /* Your letter goes between the two ` marks. New lines are kept. */
+  letter: `Four years with you, and it still feels unreal how you managed to rewrite the entire shape of my days without ever asking permission. I’ve tried to put it into words a hundred times, and every time I get close I realize the best parts of us don’t fit neatly inside a sentence, they live in the tone of your voice late at night, the way you argue just to see where a thought goes, the sudden laughs that catch me off guard when I’m trying to stay serious.
+
+What I love most about these four years isn’t just the big milestones or the dates we circle, it’s how naturally you turned into the person I measure everything against. You’ve got this cute, restless, brilliant mind that refuses to let life get dull, and even when we’re on opposite sides of a debate or you’re dragging me into something I swore I wasn’t going to watch, being in your orbit makes me happier, warmer, and more awake. You introduced me to stories and sounds that now permanently belong to us, songs that don’t even feel like they came from a studio anymore because they’re tied to memories only the two of us can understand.
+
+And honestly, the hardest part of loving you across distance isn’t even missing specific moments, it’s the quiet weight of all the ordinary seconds we haven’t gotten to cash in yet. The mornings where I don’t have to hang up. The nights where "goodnight" isn’t a notification on a screen, where I can actually pull you close and stop counting down the clock. Four years in, I’m not less sure of you; I’m more stubborn about us. Every plan I’m building, every late hour I put in, every version of the future I actually look forward to has your name written straight through the middle of it.
+
+You deserve a year that gives back half the warmth, wit, and fire you bring into every room you’re in and a birthday that reminds you how deeply you’re chosen, not just on the loud days, but in every quiet one in between. Happy birthday, love. Here’s to four years down, and to finally running out of goodbyes.
+
+Watching another year of your life unfold has been the best kind of privilege, not because everything has been spotless, but because you turn even the messy stretches into stories I’m proud to carry. You have a way of lighting up a room just by deciding to be in it, turning small, forgettable afternoons into memories that cling to my ribs for months.
+
+What gets me the most is how completely you’ve become my safe place and my Favorite adventure at the exact same time. One second you’re pulling me into some wild, half baked idea that makes no sense on paper and somehow ends up being genius, the next, you’re softening everything with a look that says you see right through my chest. I love the way you notice details nobody else catches, the way your mind races three steps ahead of everyone else’s, and the quiet comfort of knowing that no matter how chaotic the world gets, you’re still my person.
+
+On your birthday, I’m not just wishing you cake, candles, and good luck I’m wishing you mornings that start slow, days where nothing tries to drain your battery, and nights where you never have to rush a goodbye. I want to be the one making your coffee when you’re half asleep, tracing the edge of your jaw when it’s finally quiet, and laughing at things only we think are funny until our sides hurt.
+
+Thank you for letting me love you at your loudest, your softest, your most stubborn, and your most real. Here’s to another spin around the sun with the girl who still steals my breath without even trying. Happy birthday, sweetheart.`,
+
+  /* The big heart on the first screen is built from these words.
+     Add, remove or change any of them. One language per line item. */
+  iLoveYou: [
+    "I love you","أحبك","بحبك","Te quiero","Je t'aime","Ti amo","Eu te amo","Ich liebe dich","Ik hou van je",
+    "Jag älskar dig","Jeg elsker deg","Jeg elsker dig","Minä rakastan sinua","Ég elska þig","Kocham cię",
+    "Miluji tě","Ľúbim ťa","Szeretlek","Te iubesc","Обичам те","Volim te","Ljubim te","Я тебя люблю",
+    "Я тебе кохаю","Я цябе кахаю","Σ' αγαπώ","Seni seviyorum","Anh yêu em","Aku cinta kamu","Saya cintakan awak",
+    "Mahal kita","Gihigugma tika","我爱你","我愛你","愛してる","사랑해",
+    "Би чамд хайртай","Мен сені жақсы көремін","Мен сени сүйөм","Ман туро дӯст медорам","Men seni söýýärin",
+    "Seni sevaman","Səni sevirəm","Ես քեզ սիրում եմ","მიყვარხარ","Ez te hez dikim","Nakupenda","Ngiyakuthanda",
+    "Ndiyakuthanda","Ndinokuda","Ke a u rata","Ke a go rata","Ndagukunda","Ndimakukonda","Nalingi yo",
+    "Dama la bëgg","Tiako ianao","Ek is lief vir jou","Mo nífẹ̀ẹ́ rẹ","Ahụrụ m gị n'anya","Ina son ki",
+    "እወድሻለሁ","Waan ku jeclahay","Me dɔ wo","Kuv hlub koj","Aroha ana ahau ki a koe","Aloha au iā ʻoe",
+    "Ou te alofa ia te oe","ʻOfa atu","Ua here au ia oe","Au domoni iko","Tá grá agam duit","Tha gaol agam ort",
+    "Rwy'n dy garu di","Da garout a ran","Maite zaitut","T'estimo","Quérote","Amo te","Mi amas vin",
+    "Ech hunn dech gär","Ik hâld fan dy","Eg elski teg","T'aimi","Të dua","Те сакам","Inħobbok",
+    "Ma armastan sind","Es tevi mīlu","Aš tave myliu","Munayqayki","Rohayhu","Mwen renmen w","Mi stimabo",
+    "Love ya","I luv u","I love you so much","Mi love yuh","Mi lobi yu","Mi laikim yu","Ayóó anííníshní","Nimitztlazohtla",
+    "Tin yaabiltech","Gizaagi'in","Asavakkit","Nkwagala","Mi yidi ma","Hau hadomi o","Hu guaiya hao","Nakupenda sana",
+    "大好き","好きだよ","愛してるよ","あなたが好き","사랑해요","너를 사랑해","좋아해","爱你","我鍾意你","我爱你呀",
+    "Je t'adore","Ti voglio bene","Ich hab dich lieb","Amo-te","Te adoro","Ik hou van jou","Я люблю тебя","Люблю тебе",
+    "Kocham Cię","Seni çok seviyorum","Miluju tě","Rakastan sinua","T'estimo molt","Ti istimo","Te voio ben",
+    "My a'th kar","Ta graih aym ort","Kamav tut","Ek het jou lief","Em yêu anh","Aku sayang kamu","Mahal na mahal kita",
+    "Aku tresna marang kowe","أنا أحبك","بحبك أوي"
+  ]
+};
+</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&family=Caveat:wght@500&family=Playfair+Display:ital,wght@1,600&display=swap">
+<style>
+/* calm cinematic scroll: moving red light, film grain, white photo frames; single dark look */
+:root{color-scheme:dark;--black:#12020a;--wine:#3d0512;--cherry:#8a0c26;--flare:#e0344f;--text:#f8ece8;--mute:#c79aa0;--white:#fdfbf8;--ink:#2a1216;
+--display:"Instrument Serif",Georgia,serif;--body:"Inter",system-ui,sans-serif;--hand:"Caveat",cursive}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--black)}
+body{margin:0;background:var(--black);color:var(--text);font:300 16px/1.7 var(--body);overflow-x:hidden}
+body.locked{overflow:hidden}
+img{max-width:100%}[hidden]{display:none!important}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:var(--black)}
+.bg i{position:absolute;width:90vmax;height:90vmax;border-radius:50%;background:radial-gradient(closest-side,var(--c),transparent);animation:float 18s ease-in-out infinite alternate}
+.bg i:nth-child(1){--c:#8a0c26cc;left:-40vmax;top:-35vmax}
+.bg i:nth-child(2){--c:#5c0620;right:-45vmax;top:20vh;animation-duration:23s;animation-delay:-9s}
+.bg i:nth-child(3){--c:#b3163577;left:-10vmax;bottom:-55vmax;animation-duration:27s;animation-delay:-4s}
+@keyframes float{to{transform:translate(18vmax,12vmax) scale(1.25)}}
+.grain{position:fixed;inset:0;z-index:15;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+#spot{position:fixed;left:0;top:0;width:360px;height:360px;margin:-180px;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,#ff5a6e2e,transparent);transform:translate(50vw,40vh);transition:transform .5s ease-out;z-index:14}
+#bar{position:fixed;left:0;top:env(safe-area-inset-top,0px);height:2px;width:100%;background:var(--flare);transform-origin:left;transform:scaleX(0);z-index:16}
+section{position:relative;padding-block:110px;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;align-items:center;gap:40px;text-align:center}
+h1,h2,h3{margin:0;font-weight:400;font-family:var(--display);text-wrap:balance}
+h1{font-size:clamp(5rem,27vw,14rem);line-height:.95;letter-spacing:-.02em}
+h1 span{display:inline-block}
+h2{font-size:clamp(2.6rem,10vw,4.5rem);line-height:1.05}
+p{margin:0}
+.eyebrow{font-size:.75rem;letter-spacing:.34em;text-transform:uppercase;color:var(--mute)}
+button,.btn{font:400 .95rem var(--body);color:var(--text);background:#ffffff12;border:1px solid #ffffff3a;border-radius:99px;padding:12px 28px;cursor:pointer;text-decoration:none;backdrop-filter:blur(10px);transition:background .25s,color .25s}
+button:hover,.btn:hover{background:var(--white);color:var(--ink)}
+button:focus-visible,.btn:focus-visible{outline:2px solid var(--white);outline-offset:3px}
+#heartwrap{position:relative;flex:none;margin-block:4px}
+#hw{position:absolute;inset:0}
+#hw .w{position:absolute;white-space:nowrap;line-height:1;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:600;opacity:0;text-shadow:0 0 calc(7px + var(--near,0)*14px) #ff4a1c99;scale:calc(1 + var(--near,0)*.45);transition:scale .25s,text-shadow .25s}
+.go #hw .w{animation:inw 1s var(--d,0s) cubic-bezier(.2,.7,.2,1) both,tw 4.5s calc(var(--d,0s) + 1.2s) ease-in-out infinite alternate}
+@keyframes inw{from{opacity:0;filter:blur(10px);transform:translateY(8px) scale(.85)}to{opacity:var(--o,.95);filter:blur(0);transform:none}}
+@keyframes tw{from{opacity:var(--o,.95)}to{opacity:calc(var(--o,.95)*.72)}}
+#hero{min-height:94vh;justify-content:center;gap:22px}
+.jarwrap{position:relative;display:flex;flex-direction:column;align-items:center;gap:34px;width:100%}
+#jar{display:block;background:none;border:0;padding:0;box-shadow:none;backdrop-filter:none;border-radius:0;cursor:pointer;width:min(340px,88vw);-webkit-tap-highlight-color:transparent}
+#jar{position:relative}
+#jarglow{position:absolute;inset:-12% -30%;background:radial-gradient(closest-side,rgba(255,77,109,.55),rgba(255,77,109,.18) 55%,rgba(255,77,109,0));opacity:0;pointer-events:none;will-change:opacity}
+#jar canvas{position:relative;display:block;width:100%;aspect-ratio:2/3;background:none}
+.past #hw .w{animation-play-state:paused}
+.flyer{position:absolute;left:50%;top:6px;z-index:3;width:min(210px,62vw);transform:translateX(-50%) rotate(-1.5deg);pointer-events:none;filter:drop-shadow(0 18px 24px #000c) drop-shadow(0 0 24px #ff4d6d55);will-change:transform,opacity}
+.flyer .sheet{min-height:88px;padding:22px 18px 28px;display:grid;place-items:center;text-align:center;background:linear-gradient(#fffaf4,#f4e6da);color:#3b1219;font:italic 600 clamp(.98rem,3.9vw,1.12rem)/1.45 "Playfair Display",Georgia,serif;text-wrap:balance}
+.flyer .seal{position:absolute;right:12px;bottom:-12px;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e8365a,#8c0f27);color:#ffd9de;font:italic 600 .72rem/30px "Playfair Display",Georgia,serif;text-align:center;box-shadow:inset 0 0 0 3px #00000024,0 4px 8px #0008}
+#jar:hover{background:none;transform:none;box-shadow:none}
+#jar:focus-visible{outline:2px solid var(--white);outline-offset:8px;border-radius:24px}
+.clocks{display:grid;gap:22px;width:100%;max-width:780px}
+.clock{padding:30px 12px 26px;border-radius:26px;background:#ffffff0b;border:1px solid #ffffff1f}
+.clock h3{font:400 .75rem/1.4 var(--body);letter-spacing:.3em;text-transform:uppercase;color:var(--mute);margin-bottom:22px}
+.clock .row{display:flex;flex-wrap:wrap;justify-content:center;gap:18px 4px}
+.clock .u{flex:0 0 78px;display:flex;flex-direction:column;align-items:center;gap:6px}
+@media (min-width:760px){.clock .u{flex-basis:100px}}
+.clock b{font:italic 600 clamp(2.2rem,10vw,3.2rem)/1 "Playfair Display",Georgia,serif;font-variant-numeric:lining-nums tabular-nums;color:var(--text);text-shadow:0 0 24px #ff4a1c55}
+.clock span{font:300 .62rem var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+#song{gap:22px}
+.lilycap{font:italic 400 clamp(1.4rem,5.5vw,1.9rem)/1.3 var(--display);color:var(--text);text-shadow:0 0 22px #ff5a9a66;margin-top:-6px}
+#lily{display:block;width:min(520px,100%);height:auto;aspect-ratio:3/4;touch-action:pan-y}
+.wave{display:flex;align-items:center;gap:4px;height:80px}
+.wave i{width:3px;border-radius:3px;background:var(--flare);height:12%;transition:height .4s}
+.playing .wave i{animation:wv 1.4s ease-in-out infinite}
+@keyframes wv{50%{height:100%}}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;width:100%;max-width:880px}
+@media (min-width:760px){.gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}}
+.frame{margin:0;background:var(--white);color:var(--ink);padding:10px 10px 0;border-radius:3px;box-shadow:0 24px 50px #0008;transform:rotate(var(--r,0deg));transition:transform .35s}
+.frame:hover{transform:rotate(0deg) translateY(-6px)}
+.pic{display:grid;place-items:center;aspect-ratio:3/4;background:#e9e2dd;color:#9c8b86;font-size:.8rem;overflow:hidden;cursor:pointer}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.frame figcaption{min-height:70px;display:grid;place-items:center;padding:8px 2px;font:500 1.35rem/1.15 var(--hand);overflow-wrap:anywhere}
+.frame figcaption:empty::after{content:"";width:80%;border-bottom:1px solid #2a121633;margin-top:18px}
+.line{list-style:none;margin:0;padding:0;max-width:560px;width:100%;display:grid;gap:56px;text-align:left}
+.line li{border-left:1px solid #ffffff33;padding-left:24px}
+.line h3{font-size:2.1rem;line-height:1.15;margin-block:6px}
+#words{max-width:620px;width:100%;text-align:start;white-space:pre-wrap;overflow-wrap:anywhere;font:400 clamp(1.7rem,6.5vw,2.4rem)/1.45 var(--display)}
+#words span{opacity:.13;transition:opacity .35s}
+#words span.lit{opacity:1}
+#end{min-height:100vh;justify-content:center;overflow:hidden}
+#sky{position:absolute;inset:0;width:100%;height:100%}
+#end>*:not(#sky){position:relative}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+nav{position:fixed;z-index:12;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;padding:4px;border-radius:99px;background:#12020acc;border:1px solid #ffffff22;backdrop-filter:blur(10px);max-width:calc(100% - 24px)}
+nav button{background:none;border:0;padding:8px 13px;font-size:.84rem;backdrop-filter:none}
+#mute{position:fixed;z-index:12;top:calc(14px + env(safe-area-inset-top,0px));right:calc(14px + env(safe-area-inset-right,0px));padding:7px 16px;font-size:.8rem}
+dialog{border:0;padding:12px;max-width:92vw;background:var(--white);color:var(--ink);text-align:center;font:500 1.6rem var(--hand)}
+dialog img{max-height:75vh;display:block}dialog::backdrop{background:#0b0106ee}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}#spot{display:none}#words span{opacity:1}#hw .w{opacity:.9}}
+</style>
+
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="grain" aria-hidden="true"></div>
+<div id="spot" aria-hidden="true"></div>
+<div id="bar" aria-hidden="true"></div>
+
+
+<section id="hero">
+  <p class="eyebrow" data-t="birthday">Happy 19th birthday</p>
+  <div id="heartwrap" role="img" aria-label="A heart made of the words I love you in every languages">
+    <div id="hw" aria-hidden="true"></div>
+  </div>
+  <p class="eyebrow" id="langs"></p>
+</section>
+
+<section id="days">
+  <h2 data-t="timeTitle">Our time</h2>
+  <div class="clocks" id="clocks"></div>
+</section>
+
+<section id="song">
+  <h2 data-t="songTitle">Apocalypse</h2>
+  <p class="eyebrow" data-t="songBy">Our song · Cigarettes After Sex</p>
+  <canvas id="lily" role="img" aria-label="Pink and white lilies that slowly move"></canvas>
+  <p class="lilycap" data-t="lilyCaption">all the lillies for the bd girl</p>
+  <button id="play" hidden>Pause</button>
+</section>
+
+<section id="us"><h2 data-t="photosTitle">Us</h2><div class="gallery" id="photos"></div></section>
+<section id="memories"><h2 data-t="memoriesTitle">Memories</h2><ul class="line" id="mem"></ul></section>
+<section id="reasons">
+  <h2 data-t="reasonsTitle">Reasons why I love you</h2>
+  <p class="eyebrow" data-t="reasonsHint">Tap the jar</p>
+  <div class="jarwrap" id="jarwrap">
+    <button id="jar" aria-label="Pull a reason out of the jar"><i id="jarglow" aria-hidden="true"></i><canvas id="jarc" aria-hidden="true"></canvas></button>
+    <p class="eyebrow" id="found"></p>
+  </div>
+</section>
+<section id="letter"><h2 data-t="letterTitle">My letter</h2><div id="words" dir="auto"></div></section>
+
+<section id="end">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <p class="eyebrow" data-t="endEyebrow">The whole world has fireworks on your day</p>
+  <h2 data-t="endTitle">Happy 19th,<br>Janajen</h2>
+  <div class="row"><button id="more">More fireworks</button></div>
+</section>
+
+<nav><button data-go="song">Song</button><button data-go="us">Photos</button><button data-go="memories">Memories</button><button data-go="letter">Letter</button></nav>
+<button id="mute" hidden>Pause song</button>
+<dialog id="big"><img alt=""><p></p></dialog>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
+$$("[data-t]").forEach(e=>{const v=CONTENT.text&&CONTENT.text[e.dataset.t];if(v==null)return;e.textContent="";String(v).split("\n").forEach((l,i)=>{if(i)e.append(document.createElement("br"));e.append(l)})});
+if("scrollRestoration" in history)history.scrollRestoration="manual";
+const toTop=()=>{if(!location.hash)window.scrollTo({top:0,left:0,behavior:"instant"})};toTop();
+addEventListener("load",()=>{toTop();setTimeout(toTop,250)});addEventListener("pageshow",toTop);
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const rnd=(a,b)=>a+Math.random()*(b-a);
+
+/* song: starts the moment the page loads. If the browser blocks sound until the visitor touches the page,
+   the first tap, key press or click anywhere starts it. */
+const audio=new Audio();audio.loop=true;audio.preload="auto";
+let userPaused=false;
+const state=()=>{const on=!audio.paused;document.body.classList.toggle("playing",on);$("#play").textContent=on?"Pause":"Play";$("#mute").textContent=on?"Pause song":"Play our song"};
+audio.addEventListener("loadedmetadata",()=>{$("#play").hidden=$("#mute").hidden=false;state()});
+audio.addEventListener("play",state);audio.addEventListener("pause",state);
+const tryPlay=()=>{const p=audio.play();if(p)p.catch(()=>{})};
+const EV=["pointerup","touchend","keydown","click"];
+function kick(e){if(userPaused||(e.target.closest&&e.target.closest("#play,#mute")))return;tryPlay()}
+audio.addEventListener("playing",()=>EV.forEach(n=>removeEventListener(n,kick)));
+if(CONTENT.songFile){audio.src=CONTENT.songFile;tryPlay();EV.forEach(n=>addEventListener(n,kick,{passive:true}))}
+$("#play").onclick=$("#mute").onclick=()=>{if(audio.paused){userPaused=false;tryPlay()}else{userPaused=true;audio.pause()}};
+
+
+
+
+CONTENT.photos.forEach((p,i)=>{
+  const f=el("figure","frame"),box=el("div","pic","your photo"),cap=el("figcaption","",p.caption||"");
+  f.style.setProperty("--r",[-2,1.5,-1,2,-1.5,1][i%6]+"deg");cap.dir="auto";
+  if(p.src){const img=new Image();img.alt=p.caption||"Our photo";
+    if(p.pos)img.style.objectPosition=p.pos;
+    img.onload=()=>{box.textContent="";box.append(img);box.onclick=()=>{$("#big img").src=img.src;$("#big p").textContent=p.caption||"";$("#big").showModal()}};
+    img.src=p.src}
+  f.append(box,cap);$("#photos").append(f)});
+$("#big").onclick=()=>$("#big").close();
+
+CONTENT.memories.forEach(m=>{const li=el("li");li.dir="auto";li.append(el("p","eyebrow",m.date),el("h3","",m.title),el("p","",m.text));$("#mem").append(li)});
+
+
+
+const words=CONTENT.letter.split(/(\s+)/).map(t=>{if(!t.trim()){$("#words").append(t);return null}const s=el("span","",t);$("#words").append(s);return s}).filter(Boolean);
+
+$$("[data-go]").forEach(b=>b.onclick=()=>$("#"+b.dataset.go).scrollIntoView());
+
+const UNITS=[["Years","y"],["Months","m"],["Weeks","w"],["Days","d"],["Hours","h"],["Minutes","mi"],["Seconds","s"]];
+function since(a,b){let y=b.getFullYear()-a.getFullYear(),m=b.getMonth()-a.getMonth(),d=b.getDate()-a.getDate();
+  if(d<0){m--;d+=new Date(b.getFullYear(),b.getMonth(),0).getDate()}if(m<0){y--;m+=12}
+  return{y,m,w:Math.floor(d/7),d:d%7,h:b.getHours(),mi:b.getMinutes(),s:b.getSeconds()}}
+const clocks=CONTENT.counters.map(c=>{const [yy,mm,dd]=c.date.split("-").map(Number),box=el("div","clock"),vals={};
+  const row=el("div","row");box.append(el("h3","",c.title),row);
+  UNITS.forEach(([label,key])=>{const r=el("div","u"),n=el("b","0");r.append(n,el("span","",label));row.append(r);vals[key]=n});
+  $("#clocks").append(box);return{start:new Date(yy,mm-1,dd),vals}});
+function tickClocks(){const now=new Date();clocks.forEach(c=>{const d=since(c.start,now);for(const k in c.vals){const t=String(d[k]);if(c.vals[k].textContent!==t)c.vals[k].textContent=t}})}
+tickClocks();setInterval(tickClocks,1000);
+
+function onScroll(){
+  document.body.classList.toggle("past",scrollY>innerHeight*1.3);
+  const max=document.documentElement.scrollHeight-innerHeight;
+  $("#bar").style.transform=`scaleX(${max>0?scrollY/max:0})`;
+  const r=$("#words").getBoundingClientRect(),p=(innerHeight*.82-r.top)/(r.height+innerHeight*.12);
+  words.forEach((w,i)=>w.classList.toggle("lit",i<p*words.length));
+  if(!calm&&scrollY<innerHeight){const hwp=$("#heartwrap");hwp.style.transform=`translateY(${scrollY*.2}px) scale(${1+scrollY/9000})`;hwp.style.opacity=Math.max(0,1-scrollY/(innerHeight*.85))}
+}
+addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onScroll);onScroll();
+addEventListener("pointermove",e=>$("#spot").style.transform=`translate(${e.clientX}px,${e.clientY}px)`);
+addEventListener("pointerdown",e=>$("#spot").style.transform=`translate(${e.clientX}px,${e.clientY}px)`);
+
+if(!calm){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;io.unobserve(t);
+    t.animate([{opacity:0,filter:"blur(14px)",translate:"0 50px"},{opacity:1,filter:"blur(0)",translate:"0 0"}],{duration:1100,easing:"cubic-bezier(.2,.7,.2,1)"});
+  }),{threshold:.2});
+  $$("section h2,.clock,.frame,.line li,.jarwrap").forEach(e=>{if(!e.closest("#end"))io.observe(e)});
+}
+
+
+
+/* fireworks */
+const cv=$("#sky"),g=cv.getContext("2d");let rockets=[],bits=[],visible=false,last=0,raf=0;
+const size=()=>{cv.width=cv.clientWidth;cv.height=cv.clientHeight};
+const launch=()=>rockets.push({x:rnd(.12,.88)*cv.width,y:cv.height,ty:rnd(.1,.45)*cv.height,c:["#ffd9a0","#ff6d82","#fff1ee","#ff3150","#f6b0ff"][Math.floor(rnd(0,5))]});
+function frame(t){
+  g.globalCompositeOperation="destination-out";g.fillStyle="rgba(0,0,0,.18)";g.fillRect(0,0,cv.width,cv.height);g.globalCompositeOperation="lighter";
+  if(t-last>650){launch();last=t}
+  rockets=rockets.filter(r=>{r.y-=9;g.fillStyle=r.c;g.fillRect(r.x,r.y,2,8);if(r.y>r.ty)return true;
+    for(let i=0;i<90;i++){const a=i/90*6.283,v=rnd(1,4.6);bits.push({x:r.x,y:r.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1,c:r.c})}return false});
+  bits=bits.filter(b=>{b.x+=b.vx;b.y+=b.vy;b.vx*=.975;b.vy=b.vy*.975+.04;b.life-=.012;if(b.life<=0)return false;
+    g.globalAlpha=b.life;g.fillStyle=b.c;g.beginPath();g.arc(b.x,b.y,1.7,0,7);g.fill();g.globalAlpha=1;return true});
+  raf=visible?requestAnimationFrame(frame):0;
+}
+if(!calm){new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible&&!raf){size();raf=requestAnimationFrame(frame)}},{threshold:.2}).observe($("#end"));addEventListener("resize",size)}
+else $("#more").hidden=true;
+$("#more").onclick=()=>{for(let i=0;i<6;i++)setTimeout(launch,i*120)};
+
+/* heart of words: a thick heart-shaped ring is measured row by row and each row is filled with "I love you" words */
+let em=[],builtW=0,heartWords=[];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function buildHeart(force){
+  const W=Math.round(Math.min(document.documentElement.clientWidth-16,680));
+  if(!force&&builtW&&Math.abs(W-builtW)<24)return;builtW=W;
+  const L=CONTENT.iLoveYou,wrap=$("#heartwrap"),hw=$("#hw");hw.textContent="";
+  if(em.length!==L.length){const m=el("span","w");m.style.cssText="font-size:100px;visibility:hidden;opacity:1;position:absolute;left:0;top:0";hw.append(m);
+    em=L.map(t=>{m.textContent=t;return m.getBoundingClientRect().width/100});m.remove()}
+  const thick=W*.04,fs=Math.max(9,W/50),lh=fs*1.28,pts=[];
+  for(let i=0;i<=240;i++){const t=i/240*Math.PI*2;pts.push([16*Math.sin(t)**3,-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))])}
+  const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),minX=Math.min(...xs),minY=Math.min(...ys);
+  const k=(W-thick)/(Math.max(...xs)-minX),H=Math.round((Math.max(...ys)-minY)*k+thick);
+  wrap.style.width=W+"px";wrap.style.height=H+"px";wrap.style.setProperty("--hw",W+"px");
+  const c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d",{willReadFrequently:true});
+  x.lineWidth=thick;x.lineJoin="round";x.strokeStyle="#fff";x.beginPath();
+  pts.forEach((p,i)=>{const px=(p[0]-minX)*k+thick/2,py=(p[1]-minY)*k+thick/2;i?x.lineTo(px,py):x.moveTo(px,py)});x.closePath();x.fillStyle="#fff";x.fill();x.stroke();
+  const OP=pts.map(p=>[(p[0]-minX)*k+thick/2,(p[1]-minY)*k+thick/2]);
+  const data=x.getImageData(0,0,W,H).data;
+  let order=shuffle(L.map((_,i)=>i)),qi=0;const used=new Set();heartWords=[];
+  for(let y=0;y+lh<=H;y+=lh){
+    const row=Math.floor(y+lh/2)*W*4,runs=[];let st=-1;
+    for(let px=0;px<=W;px++){const on=px<W&&data[row+px*4+3]>150;if(on&&st<0)st=px;if(!on&&st>=0){if(px-st>fs*2.2)runs.push([st,px]);st=-1}}
+    runs.forEach(([a,b])=>{
+      const room=b-a-fs*.4,items=[],gap=fs*.7;let tot=0;
+      for(;;){
+        let hit=-1,best=0,bsc=1;
+        for(let j=0;j<30&&qi+j<order.length;j++){const sc=.9+Math.random()*.25,wd=em[order[qi+j]]*fs*sc,need=tot+(items.length?gap:0)+wd;if(need<=room&&wd>best){best=wd;hit=j;bsc=sc}}
+        if(hit<0)break;
+        [order[qi],order[qi+hit]]=[order[qi+hit],order[qi]];
+        tot+=(items.length?gap:0)+best;items.push({i:order[qi],sc:bsc,wd:best});qi++;
+        if(qi>=order.length){order=shuffle(L.map((_,i)=>i));qi=0}
+      }
+      if(items.length){const ws=items.reduce((a,i)=>a+i.wd,0),g=Math.min(1+Math.max(0,room-tot)/ws,1.22);items.forEach(i=>{i.sc*=g;i.wd*=g});tot+=ws*(g-1);
+        if(items.length>1){const extra=Math.min(Math.max(0,room-tot)/(items.length-1),fs*.9);items.gap=gap+extra;tot+=extra*(items.length-1)}}
+      let cx=a+(b-a-tot)/2;
+      items.forEach(it=>{
+        const e=el("span","w",L[it.i]);e.dir="auto";used.add(it.i);
+        const size=fs*it.sc,yc=y+lh/2,xc=cx+it.wd/2;
+        e.style.cssText=`left:${cx.toFixed(1)}px;top:${(yc-size/2).toFixed(1)}px;font-size:${size.toFixed(2)}px;color:${Math.random()<.12?"hsl(30 100% 80%)":`hsl(${6+Math.random()*22} 95% ${52+Math.random()*14}%)`};--o:${(.85+Math.random()*.15).toFixed(2)}`;
+        let bi=0,bd=1e12;OP.forEach((q,n)=>{const dd=(q[0]-xc)**2+(q[1]-yc)**2;if(dd<bd){bd=dd;bi=n}});
+        e.style.setProperty("--d",(bi/240*3.4+Math.min(1,Math.sqrt(bd)/(W*.3))*3.6+Math.random()*.15).toFixed(2)+"s");
+        hw.append(e);heartWords.push({e,x:xc,y:yc,w:it.wd,size,idx:it.i});cx+=it.wd+(items.gap||gap);
+      });
+    });
+  }
+  $("#heartwrap").classList.add("go");shownSet=used;$("#langs").textContent="I love you, in "+used.size+" languages";startSwap();
+}
+/* every few moments one word in the heart changes to a language that is not showing yet */
+let swapT=0,shownSet=new Set();
+function startSwap(){clearInterval(swapT);if(calm)return;swapT=setInterval(()=>{
+  if(document.hidden||scrollY>innerHeight||!$("#heartwrap").classList.contains("go"))return;
+  const cur=new Set(heartWords.map(w=>w.idx)),pool=CONTENT.iLoveYou.map((_,i)=>i).filter(i=>!cur.has(i));
+  const fresh=pool.filter(i=>!shownSet.has(i)),src=fresh.length?fresh:pool;
+  for(let t=0;t<10;t++){const w=heartWords[Math.floor(Math.random()*heartWords.length)],i=src[Math.floor(Math.random()*src.length)],nw=em[i]*w.size;
+    if(nw>w.w*1.03)continue;
+    w.idx=i;w.e.textContent=CONTENT.iLoveYou[i];w.e.style.left=(w.x-nw/2).toFixed(1)+"px";shownSet.add(i);
+    w.e.animate([{filter:"blur(8px)",transform:"scale(.9)"},{filter:"blur(0)",transform:"none"}],700);
+    $("#langs").textContent="I love you, in "+shownSet.size+" languages";break}
+},450)}
+let near=false;
+function glowNear(ev){if(calm||!heartWords.length)return;const r=$("#heartwrap").getBoundingClientRect(),px=ev.clientX-r.left,py=ev.clientY-r.top;
+  const close=px>-60&&py>-60&&px<r.width+60&&py<r.height+60;if(!close&&!near)return;near=close;
+  heartWords.forEach(w=>{const v=close?Math.max(0,1-Math.hypot(w.x-px,w.y-py)/95):0;w.e.style.setProperty("--near",v.toFixed(2))})}
+addEventListener("pointermove",glowNear);addEventListener("pointerdown",glowNear);
+let rt=0;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(buildHeart,200)});
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>buildHeart(true));
+
+/* ===== the lilies in the song section =====
+   Based on "Lily Point-Lines" by divyashrma18 (https://github.com/divyashrma18/lily). The repository has no license,
+   so please ask the author or keep this credit. Recoloured here: pink inside, white outside. Built the first time you scroll near it. */
+(function(){
+  const cv=$("#lily");if(!cv)return;
+  const calmMotion=calm,ctl={on:false,once:true,running:false,kick:null};let started=false;
+  function start(){
+    const gl=cv.getContext("webgl",{antialias:true,alpha:true,premultipliedAlpha:false});if(!gl){cv.style.display="none";return}
+
+
+const TAU = Math.PI * 2;
+
+let _s = 20261110;
+function rand() { _s = (_s * 1664525 + 1013904223) >>> 0; return _s / 4294967296; }
+const rnd = (a, b) => a + rand() * (b - a);
+const clamp = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x;
+const smooth = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); };
+const mix3 = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+const norm = v => { const l = Math.hypot(v[0], v[1], v[2]) || 1; return [v[0] / l, v[1] / l, v[2] / l]; };
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const LIGHT = norm([-0.35, 0.55, 0.78]);
+
+const PTS = [], HAIR = [], CONN = [];
+const surfSamples = [];               
+function put(arr, p, c, v, seed, flag) { arr.push(p[0], p[1], p[2], c[0], c[1], c[2], v[0], v[1], v[2], seed, flag); }
+
+function frame(center, axis) {
+  const Z = norm(axis);
+  let X = cross([0, 1, 0], Z); if (Math.hypot(...X) < 1e-3) X = [1, 0, 0]; X = norm(X);
+  const Y = cross(Z, X);
+  return {
+    pt: p => [center[0] + X[0] * p[0] + Y[0] * p[1] + Z[0] * p[2], center[1] + X[1] * p[0] + Y[1] * p[1] + Z[1] * p[2], center[2] + X[2] * p[0] + Y[2] * p[1] + Z[2] * p[2]],
+    dir: p => [X[0] * p[0] + Y[0] * p[1] + Z[0] * p[2], X[1] * p[0] + Y[1] * p[1] + Z[1] * p[2], X[2] * p[0] + Y[2] * p[1] + Z[2] * p[2]],
+  };
+}
+
+function petalSurface(o) {
+  const N = 140, R = new Float32Array(N + 1), Zt = new Float32Array(N + 1), PH = new Float32Array(N + 1);
+  let r = 0.03 * o.L, z = 0;
+  for (let i = 0; i <= N; i++) {
+    const u = i / N, ph = o.phi0 + o.a1 * u + o.a2 * u * u * u;
+    R[i] = r; Zt[i] = z; PH[i] = ph;
+    r += Math.sin(ph) * o.L / N; z += Math.cos(ph) * o.L / N;
+  }
+  const ca = Math.cos(o.az), sa = Math.sin(o.az);
+  const width = u => o.W * Math.pow(Math.sin(Math.PI * Math.pow(clamp(u, 0, 1), 0.78)), 0.72);
+  function pos(u, v) {
+    const uc = clamp(u, 0, 1), f = uc * N, i = Math.min(N - 1, f | 0), t = f - i;
+    const rr = R[i] + (R[i + 1] - R[i]) * t, zz = Zt[i] + (Zt[i + 1] - Zt[i]) * t, ph = PH[i] + (PH[i + 1] - PH[i]) * t;
+    const w = width(uc);
+    const nr = -Math.cos(ph), nz = Math.sin(ph);
+    const tw = o.tw * uc, ct = Math.cos(tw), st = Math.sin(tw);
+    const off = w * (-o.k * v * v
+      + o.ruf * Math.sin(uc * o.fr + o.ph + v * 1.3) * v * v * smooth(0.15, 0.6, uc)
+      + o.ruf * 0.5 * Math.sin(uc * o.fr * 2.3 + o.ph * 2 - v * 2.0) * Math.abs(v) * v * v * uc
+      - 0.10 * Math.exp(-(v * v) / 0.02));
+    const sv = v * w;                      // across
+    const sideAmt = sv * ct - off * st, nAmt = sv * st + off * ct;
+    const rad = rr + nr * nAmt, zloc = zz + nz * nAmt, tang = sideAmt + o.bend * uc * uc * o.L;
+    return [ca * rad - sa * tang, sa * rad + ca * tang, zloc];
+  }
+  function inner(u) { const i = Math.round(clamp(u, 0, 1) * N), ph = PH[i]; return [-Math.cos(ph) * ca, -Math.cos(ph) * sa, Math.sin(ph)]; }
+  return { pos, width, inner };
+}
+
+const C = {
+  crimson: [0.96, 0.22, 0.52], pink: [1.0, 0.6, 0.76], pale: [1.0, 0.97, 0.98], deep: [0.62, 0.04, 0.3],
+  nectar: [0.90, 0.82, 0.22], backPink: [0.97, 0.82, 0.88], backGreen: [0.92, 0.95, 0.86],
+  wiltY: [0.88, 0.76, 0.26], wiltP: [0.74, 0.40, 0.50], leafD: [0.10, 0.26, 0.08], leafL: [0.32, 0.52, 0.18],
+};
+
+function addPetal(fr, o, mode, nPts, nHair) {
+  const S = petalSurface(o);
+  const spots = [];
+  if (mode !== 'leaf') for (let i = 0; i < (mode === 'lily' ? 110 : 40); i++)
+    spots.push([0.07 + 0.62 * Math.pow(rand(), 1.25), rnd(-0.8, 0.8), rnd(0.004, 0.011) * o.L]);
+  for (let i = 0; i < nPts; i++) {
+    const u = Math.pow(rand(), 0.85), v = rnd(-1, 1), av = Math.abs(v);
+    const P = S.pos(u, v), e = 0.004;
+    const Pu = S.pos(u + e, v), Pv = S.pos(u, v + e);
+    let nl = norm(cross([Pu[0] - P[0], Pu[1] - P[1], Pu[2] - P[2]], [Pv[0] - P[0], Pv[1] - P[1], Pv[2] - P[2]]));
+    const ni = S.inner(u); if (nl[0] * ni[0] + nl[1] * ni[1] + nl[2] * ni[2] < 0) nl = [-nl[0], -nl[1], -nl[2]];
+    let n = fr.dir(nl);
+    const W = fr.pt(P);
+    let front = n[2] > 0; if (!front) n = [-n[0], -n[1], -n[2]];
+    let c;
+    if (mode === 'leaf') {
+      c = mix3(C.leafD, C.leafL, 0.25 + 0.5 * rand() * u); if (av < 0.06) c = mix3(c, C.leafL, 0.6);
+    } else if (mode === 'wilt') {
+      c = mix3(C.wiltY, C.wiltP, smooth(0.25, 0.9, av) * 0.8 + 0.15 * Math.sin(u * 9 + v * 3));
+      c = mix3(c, C.pale, smooth(0.86, 1, av) * 0.8);
+    } else if (front) {
+      c = mix3(C.crimson, C.pink, smooth(0.3, 0.85, av));
+      if (av < 0.12 && u > 0.25) c = mix3(c, C.deep, 0.35 * (1 - av / 0.12));
+      c = mix3(c, C.pale, Math.max(smooth(0.5, 0.95, av), smooth(0.7, 1, u) * 0.85));
+      const nect = (1 - smooth(0.12, 0.5, u)) * (1 - smooth(0.08, 0.3 + 0.2 * (1 - u), av));
+      c = mix3(c, C.nectar, nect);
+    } else {
+      c = mix3(C.backPink, C.backGreen, (1 - smooth(0.0, 0.35, av)) * 0.75);
+      c = mix3(c, C.pale, smooth(0.8, 1, av) * 0.7);
+    }
+    if (mode !== 'leaf' && (front || mode === 'wilt')) {
+      const w = S.width(u);
+      for (let s = 0; s < spots.length; s++) {
+        const sp = spots[s], du = (u - sp[0]) * o.L, dv = (v - sp[1]) * w;
+        if (du * du * 0.5 + dv * dv < sp[2] * sp[2]) { c = mix3(c, C.deep, mode === 'lily' ? 0.9 : 0.5); break; }
+      }
+    }
+    const diff = Math.max(0, n[0] * LIGHT[0] + n[1] * LIGHT[1] + n[2] * LIGHT[2]);
+    let sh = (0.36 + 0.8 * diff) * (0.55 + 0.45 * smooth(0, 0.3, u)) * (0.84 + 0.3 * rand());
+    if (rand() < 0.04) sh *= 1.5;                     // sparkle grains
+    c = [Math.min(1, c[0] * sh), Math.min(1, c[1] * sh), Math.min(1, c[2] * sh)];
+    put(PTS, W, c, [0, 0, 0], rand(), 0);
+    if (i % 14 === 0) surfSamples.push(W);
+  }
+  for (let i = 0; i < nHair; i++) {
+    const u = 0.06 + 0.94 * Math.pow(rand(), 0.8), v = rand() < 0.5 ? -1 : 1;
+    const P = S.pos(u, v), Q = S.pos(Math.min(1.02, u + 0.03 * rnd(-1, 2)), v * 1.3);
+    let d = norm([Q[0] - P[0], Q[1] - P[1], Q[2] - P[2]]);
+    d = norm([d[0] + rnd(-.45, .45), d[1] + rnd(-.45, .45), d[2] + rnd(-.45, .45)]);
+    const len = o.L * rnd(0.025, 0.075) * (rand() < 0.08 ? 2.2 : 1) * (mode === 'leaf' ? 0.6 : 1);
+    const W = fr.pt(P), V = fr.dir(d).map(x => x * len);
+    const base = mode === 'leaf' ? [0.45, 0.6, 0.3] : mode === 'wilt' ? [0.95, 0.88, 0.6] : [0.97, 0.8, 0.86];
+    const tip = mode === 'leaf' ? [0.7, 0.8, 0.55] : [1, 0.95, 0.96];
+    const seed = rand();
+    put(HAIR, W, base, V, seed, 0); put(HAIR, W, tip, V, seed, 1);
+  }
+}
+
+function petalOpts(L, az, inner, droop) {
+  return {
+    L: L * rnd(0.9, 1.06), W: L * (inner ? rnd(0.2, 0.235) : rnd(0.15, 0.18)), az,
+    phi0: droop ? rnd(0.05, 0.25) : rnd(0.7, 0.9),
+    a1: droop ? rnd(0.3, 0.7) : rnd(0.9, 1.25),
+    a2: droop ? rnd(0.2, 1.2) : rnd(1.2, 2.3),
+    tw: rnd(-1.0, 1.0), bend: rnd(-0.18, 0.18), k: rnd(0.22, 0.4),
+    ruf: rnd(0.16, 0.3), fr: rnd(16, 26), ph: rnd(0, TAU),
+  };
+}
+
+function addStamens(fr, L) {
+  const base = rnd(0, TAU);
+  for (let i = 0; i < 7; i++) {
+    const pist = i === 6, a = pist ? rnd(0, TAU) : base + i * TAU / 6 + rnd(-.25, .25);
+    const len = L * (pist ? 0.78 : rnd(0.55, 0.68)), spread = pist ? 0.12 : rnd(0.28, 0.42);
+    const ca = Math.cos(a), sa = Math.sin(a);
+    const at = t => { const r = spread * len * t * t, z = len * t * (1 - 0.15 * t); return [ca * r, sa * r, z]; };
+    for (let k = 0; k < 520; k++) {
+      const t = rand(), p = at(t), j = 0.007 * L;
+      const c = pist ? [0.72, 0.8, 0.42] : mix3([0.80, 0.86, 0.36], [0.97, 0.80, 0.2], t);
+      const sh = rnd(0.7, 1.15);
+      put(PTS, fr.pt([p[0] + rnd(-j, j), p[1] + rnd(-j, j), p[2] + rnd(-j, j)]), c.map(x => Math.min(1, x * sh)), [0, 0, 0], rand(), 0);
+    }
+    const tip = at(1), t0 = at(0.96), ax = norm([tip[0] - t0[0], tip[1] - t0[1], tip[2] - t0[2]]);
+    const side = norm(cross(ax, [ca, sa, 0.3]));
+    for (let k = 0; k < (pist ? 160 : 420); k++) {     // anther / stigma
+      const s = rnd(-1, 1), th = rnd(0, TAU), rr = (pist ? 0.022 : 0.02) * L * Math.sqrt(1 - s * s);
+      const along = pist ? ax : side, o2 = cross(along, pist ? side : ax), hl = (pist ? 0.02 : 0.075) * L;
+      const p = [0, 1, 2].map(q => tip[q] + along[q] * s * hl + (o2[q] * Math.cos(th) + (pist ? side[q] : ax[q]) * Math.sin(th)) * rr);
+      const c = pist ? [0.45, 0.5, 0.22] : mix3([0.55, 0.2, 0.05], [0.9, 0.5, 0.15], rand());
+      put(PTS, fr.pt(p), c, [0, 0, 0], rand(), 0);
+    }
+  }
+}
+
+function addLily(center, axis, L, opts = {}) {
+  const fr = frame(center, axis), base = rnd(0, TAU), droop = !!opts.wilt;
+  const n = opts.n || 15000;
+  for (let k = 0; k < 2; k++) for (let i = 0; i < 3; i++) {
+    const az = base + i * TAU / 3 + (k ? TAU / 6 : 0) + rnd(-.12, .12);
+    addPetal(fr, petalOpts(L, az, k === 1, droop), droop ? 'wilt' : 'lily', k ? n : n * 0.8 | 0, droop ? 400 : 700);
+  }
+  if (!droop) addStamens(fr, L);
+}
+
+function addLeaf(origin, axis, az, L) {
+  const fr = frame(origin, axis);
+  addPetal(fr, { L, W: L * 0.13, az, phi0: rnd(0.9, 1.3), a1: rnd(0.2, 0.6), a2: rnd(0, 0.5), tw: rnd(-.5, .5), bend: rnd(-.1, .1), k: 0.5, ruf: 0.05, fr: 9, ph: rnd(0, TAU) }, 'leaf', 6500, 160);
+}
+
+function addBud(center, axis, L) {
+  const fr = frame(center, axis);
+  for (let i = 0; i < 9000; i++) {
+    const s = rand(), th = rnd(0, TAU), rib = Math.cos(3 * th);
+    const rad = 0.17 * L * Math.pow(Math.sin(Math.PI * Math.pow(s, 0.72)), 0.8) * (1 + 0.1 * rib);
+    const p = fr.pt([rad * Math.cos(th), rad * Math.sin(th), s * L]);
+    let n = fr.dir(norm([Math.cos(th), Math.sin(th), 0.25 - s * 0.5])); if (n[2] < 0) n = n.map(x => -x);
+    let c = mix3([0.28, 0.46, 0.14], [0.88, 0.84, 0.3], smooth(0.05, 0.55, s));
+    if (rib < -0.75) c = mix3(c, [0.3, 0.4, 0.1], 0.6);
+    const sh = (0.3 + 0.8 * Math.max(0, n[0] * LIGHT[0] + n[1] * LIGHT[1] + n[2] * LIGHT[2])) * rnd(0.85, 1.15);
+    put(PTS, p, c.map(x => Math.min(1, x * sh)), [0, 0, 0], rand(), 0);
+    if (i % 14 === 0) surfSamples.push(p);
+    if (i % 22 === 0) {
+      const d = fr.dir(norm([Math.cos(th) + rnd(-.4, .4), Math.sin(th) + rnd(-.4, .4), rnd(-.3, .5)])).map(x => x * L * rnd(0.02, 0.05));
+      const seed = rand(); put(HAIR, p, [0.9, 0.88, 0.5], d, seed, 0); put(HAIR, p, [1, 1, 0.85], d, seed, 1);
+    }
+  }
+}
+
+function addStem(a, ctrl, b, rad) {
+  for (let i = 0; i < 4200; i++) {
+    const t = rand(), m = 1 - t, th = rnd(0, TAU);
+    const c = [0, 1, 2].map(q => m * m * a[q] + 2 * m * t * ctrl[q] + t * t * b[q]);
+    const n = [Math.cos(th), 0, Math.sin(th)];
+    const p = [c[0] + n[0] * rad, c[1], c[2] + n[2] * rad];
+    const sh = (0.25 + 0.75 * Math.max(0, n[0] * LIGHT[0] + Math.abs(n[2]) * LIGHT[2])) * rnd(0.8, 1.15);
+    put(PTS, p, [0.22 * sh, 0.42 * sh, 0.13 * sh], [0, 0, 0], rand(), 0);
+    if (i % 40 === 0) surfSamples.push(p);
+  }
+}
+
+function buildScene() {
+  const root = [0.12, -2.5, -0.35];
+  const F = [
+    { c: [-0.52, 0.80, 0.00], a: [-0.72, 0.28, 0.63], L: 1.15 },
+    { c: [0.52, 0.18, 0.28], a: [0.30, 0.02, 0.95], L: 1.2 },
+    { c: [-0.60, -0.85, 0.12], a: [-0.42, -0.5, 0.75], L: 1.18 },
+  ];
+  const bud = { c: [0.34, 1.2, -0.3], a: [0.25, 0.95, 0.15], L: 0.72 };
+  for (const f of [...F, bud]) {
+    const ax = norm(f.a), back = [f.c[0] - ax[0] * 0.7, f.c[1] - ax[1] * 0.7 - 0.3, f.c[2] - ax[2] * 0.7];
+    addStem(f.c, back, root, 0.032);
+  }
+  addLeaf([0.05, 0.75, -0.3], [0.2, 0.9, 0.3], 0.3, 0.9);
+  addLeaf([0.1, -0.2, -0.3], [-0.1, 0.9, 0.3], 2.6, 0.85);
+  addLeaf([0.2, -0.5, -0.35], [0.5, 0.7, 0.3], 0.0, 0.95);
+  addLeaf([0.1, -1.4, -0.3], [-0.5, 0.6, 0.4], 3.3, 0.8);
+  addLeaf([0.55, 0.9, -0.4], [0.6, 0.6, 0.2], 0.4, 0.7);
+  addBud(bud.c, bud.a, bud.L);
+  for (const f of F) addLily(f.c, f.a, f.L);
+
+  const bins = new Map(), bh = 0.022;
+  surfSamples.forEach((p, i) => { const k = Math.floor(p[1] / bh); if (!bins.has(k)) bins.set(k, []); bins.get(k).push(i); });
+  let made = 0, guard = 0;
+  while (made < 6000 && guard++ < 200000) {
+    const a = surfSamples[rand() * surfSamples.length | 0];
+    const row = bins.get(Math.floor(a[1] / bh) + (rand() * 3 | 0) - 1); if (!row) continue;
+    const b = surfSamples[row[rand() * row.length | 0]], dx = Math.abs(a[0] - b[0]);
+    if (dx < 0.25 || dx > 1.3) continue;
+    const z = Math.min(a[2], b[2]) - rnd(0.2, 0.5), g = rnd(0.3, 0.9);
+    const col = [g, g * 0.95, g * 0.93];
+    put(CONN, [a[0], a[1], z], col, [0, 0, 0], rand(), 0);
+    put(CONN, [b[0], b[1], z], col, [0, 0, 0], rand(), 0);
+    made++;
+  }
+}
+buildScene();
+
+const VS = `
+attribute vec3 aPos, aCol, aVec; attribute vec2 aSF;
+uniform mat3 uR; uniform float uT, uF, uAsp, uPs, uAlpha, uBias, uHair;
+varying vec4 vC;
+vec3 flow(vec3 p, float t){
+  return vec3(
+    sin(p.y*1.9 + t*0.55) + 0.6*sin(p.z*3.1 + p.x*1.3 + t*0.37),
+    sin(p.x*2.2 + t*0.47 + 1.7) + 0.6*sin(p.z*2.7 - t*0.41 + p.y*0.9),
+    sin(p.x*2.9 + p.y*1.1 + t*0.43) + 0.6*sin(p.y*2.5 - t*0.52));
+}
+void main(){
+  float s = aSF.x, tip = aSF.y;
+  vec3 p = aPos;
+  p += 0.045 * flow(p, uT);                                   // slow breathing wobble
+  p += 0.012 * flow(p*3.7 + 4.0, uT*1.9);                     // finer ripple over the surface
+  p += 0.0035 * vec3(sin(uT*2.3 + s*90.0), cos(uT*2.9 + s*70.0), sin(uT*1.7 + s*50.0));  // grain shimmer
+  vec3 hv = aVec * uHair * (0.7 + 0.5*sin(uT*1.4 + s*40.0));
+  hv += length(aVec) * 0.4 * vec3(sin(uT*2.1 + s*61.0), cos(uT*1.7 + s*47.0), sin(uT*1.3 + s*29.0));
+  p += tip * hv;
+  vec3 q = uR * p;
+  float w = 6.0 - q.z;
+  gl_Position = vec4(q.x*uF/uAsp, (q.y + 0.22)*uF, (-q.z*0.15 - uBias)*w, w);
+  gl_PointSize = uPs * 6.0 / w;
+  vC = vec4(aCol, uAlpha * (1.0 - 0.45*tip));
+}`;
+const FS = `precision mediump float; varying vec4 vC; void main(){ gl_FragColor = vC; }`;
+function sh(type, src) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; }
+const prog = gl.createProgram();
+gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));
+gl.linkProgram(prog); gl.useProgram(prog);
+const loc = {}; for (const n of ['aPos', 'aCol', 'aVec', 'aSF']) loc[n] = gl.getAttribLocation(prog, n);
+const U = {}; for (const n of ['uR', 'uT', 'uF', 'uAsp', 'uPs', 'uAlpha', 'uBias', 'uHair']) U[n] = gl.getUniformLocation(prog, n);
+
+function buf(arr) { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(arr), gl.STATIC_DRAW); return { b, n: arr.length / 11 }; }
+const B = { pts: buf(PTS), hair: buf(HAIR), conn: buf(CONN) };
+function bind(o) {
+  gl.bindBuffer(gl.ARRAY_BUFFER, o.b); const S = 44;
+  gl.enableVertexAttribArray(loc.aPos); gl.vertexAttribPointer(loc.aPos, 3, gl.FLOAT, false, S, 0);
+  gl.enableVertexAttribArray(loc.aCol); gl.vertexAttribPointer(loc.aCol, 3, gl.FLOAT, false, S, 12);
+  gl.enableVertexAttribArray(loc.aVec); gl.vertexAttribPointer(loc.aVec, 3, gl.FLOAT, false, S, 24);
+  gl.enableVertexAttribArray(loc.aSF); gl.vertexAttribPointer(loc.aSF, 2, gl.FLOAT, false, S, 36);
+}
+
+let W, H, DPR;
+function resize() {
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  W = cv.clientWidth || 320; H = cv.clientHeight || 420; cv.width = W * DPR; cv.height = H * DPR;
+  gl.viewport(0, 0, cv.width, cv.height);
+}
+resize(); if (window.ResizeObserver) new ResizeObserver(resize).observe(cv); else addEventListener('resize', resize);
+
+const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
+cv.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); mouse.tx = (e.clientX - r.left) / r.width * 2 - 1; mouse.ty = (e.clientY - r.top) / r.height * 2 - 1; });
+cv.addEventListener('pointerleave', () => { mouse.tx = 0; mouse.ty = 0; });
+let paused = false, t = 0, last = performance.now();
+
+function frameLoop(now) {
+  if (!ctl.on && !ctl.once) { ctl.running = false; return; } ctl.once = false;
+  const dt = Math.min(0.05, (now - last) / 1000); last = now; if (!paused) t += dt;
+  mouse.x += (mouse.tx - mouse.x) * 0.05; mouse.y += (mouse.ty - mouse.y) * 0.05;
+  const ay = Math.sin(t * 0.23) * 0.10 + mouse.x * 0.28, ax = Math.sin(t * 0.17 + 1) * 0.04 + mouse.y * 0.16;
+  const cy = Math.cos(ay), sy = Math.sin(ay), cx = Math.cos(ax), sx = Math.sin(ax);
+  // R = Rx * Ry  (column-major)
+  const R = [cy, sx * sy, -cx * sy, 0, cx, sx, sy, -sx * cy, cx * cy];
+  const asp = cv.width / cv.height;
+  gl.depthMask(true);   // must be on, or the depth buffer is never cleared
+  gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL);
+  gl.uniformMatrix3fv(U.uR, false, R);
+  gl.uniform1f(U.uT, t); gl.uniform1f(U.uAsp, asp);
+  gl.uniform1f(U.uF, Math.min(6 / 2.0, 6 * asp / 1.8));
+  gl.uniform1f(U.uPs, Math.max(1.6, Math.min(cv.height, cv.width * 1.2) / 900 * 2.5));
+  gl.uniform1f(U.uHair, 1.0 + 0.45 * Math.sin(t * 0.55));
+
+  gl.disable(gl.BLEND); gl.depthMask(true);
+  gl.uniform1f(U.uAlpha, 1); gl.uniform1f(U.uBias, 0);
+  bind(B.pts); gl.drawArrays(gl.POINTS, 0, B.pts.n);
+
+  gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
+  gl.uniform1f(U.uAlpha, 0.2);
+  bind(B.conn); gl.drawArrays(gl.LINES, 0, B.conn.n);
+  gl.uniform1f(U.uAlpha, 0.7); gl.uniform1f(U.uBias, 0.004);
+  bind(B.hair); gl.drawArrays(gl.LINES, 0, B.hair.n);
+  if (!calmMotion) requestAnimationFrame(frameLoop); else ctl.running = false;
+}
+ctl.kick = () => { if (!ctl.running) { ctl.running = true; last = performance.now(); requestAnimationFrame(frameLoop); } };
+ctl.kick();
+
+  }
+  new IntersectionObserver(es=>{const v=es[0].isIntersecting;
+    if(!started&&es[0].intersectionRatio>=0){started=true;try{start()}catch(e){cv.style.display="none"}}
+    ctl.on=v;if(v&&ctl.kick)ctl.kick();else if(!v){}},{rootMargin:"900px 0px",threshold:0}).observe(cv);
+  new IntersectionObserver(es=>{ctl.on=es[0].isIntersecting;if(ctl.on&&ctl.kick)ctl.kick()},{threshold:.01}).observe(cv);
+})();
+
+/* ===== the jar of reasons: drawn in letters, turns a full circle on every tap, and a paper with the reason flies out ===== */
+(function(){
+  const jar=$("#jar"),cv=$("#jarc"),cx=cv.getContext("2d"),wrap=$("#jarwrap"),total=CONTENT.reasons.length,DPR=Math.min(devicePixelRatio||1,1.5);
+  const COLS=80,ROWS=80,CW=6,CH=9,R=" .,:;ilI!><~+_-?][}{1)(|/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$",L=R.length;
+  cv.width=COLS*CW*DPR;cv.height=ROWS*CH*DPR;
+  const PAL=["#7a0c24","#a3123a","#c91d48","#e8416a","#f7708d","#fda0b4","#ffcdd6","#fff6f3"],HUES=PAL.length,LEVELS=3,gw=CW*DPR,gh=CH*DPR;
+  const atlas=document.createElement("canvas");atlas.width=L*gw;atlas.height=HUES*LEVELS*gh;
+  const ax=atlas.getContext("2d");ax.textBaseline="middle";ax.textAlign="center";ax.font=`${Math.round(gh*.92)}px ui-monospace,Menlo,Consolas,"Courier New",monospace`;
+  for(let h=0;h<HUES;h++)for(let v=0;v<LEVELS;v++){
+    const k=.9+.1*v/(LEVELS-1),n=parseInt(PAL[h].slice(1),16);
+    ax.fillStyle=`rgb(${[n>>16,(n>>8)&255,n&255].map(c=>Math.round(c*k)).join(",")})`;
+    for(let c=1;c<L;c++)ax.fillText(R[c],c*gw+gw/2,(h*LEVELS+v)*gh+gh/2)}
+  /* the words on the glass: a flat label drawn once, then wrapped around the jar as it turns */
+  const LTW=196,LTH=176,lab=document.createElement("canvas");lab.width=LTW;lab.height=LTH;
+  function drawLabel(){
+    const g=lab.getContext("2d");g.clearRect(0,0,LTW,LTH);g.fillStyle="rgb(0,0,255)";g.fillRect(0,0,LTW,LTH);
+    const fam='"Inter","Arial Black",Impact,sans-serif',rows=[["REASONS",1],["WHY I",1],["LOVE",1],["YOU",1]];
+    g.fillStyle="#fff";g.textAlign="center";g.textBaseline="alphabetic";
+    const fit=(t,max)=>{let sz=max;g.font=`900 ${sz}px ${fam}`;let w=g.measureText(t).width;if(t==="REASONS"){g.font=`700 ${sz}px ${fam}`;w=[...t].reduce((a,c)=>a+g.measureText(c).width,0)+4*(t.length-1)}return w>156?Math.floor(sz*156/w):sz};
+    const TALL=[1.75,1,1,1],sizes=rows.map(([t])=>fit(t,50)),gap=7,tot=sizes.reduce((a,b,k)=>a+b*.74*TALL[k],0)+gap*(rows.length-1);let y=(LTH-tot)/2;
+    rows.forEach(([t],k)=>{const sz=sizes[k],T=TALL[k];g.save();g.translate(LTW/2,y+sz*.74*T);g.scale(1,T);g.lineJoin="round";g.strokeStyle="#fff";
+      if(k){g.font=`900 ${sz}px ${fam}`;g.lineWidth=3.5;g.strokeText(t,0,0);g.fillText(t,0,0)}
+      else{g.font=`700 ${sz}px ${fam}`;g.lineWidth=.8;g.textAlign="left";const sp=4,cw=[...t].map(c=>g.measureText(c).width);let x=-(cw.reduce((a,b)=>a+b,0)+sp*(t.length-1))/2;
+        [...t].forEach((c,i)=>{g.strokeText(c,x,0);g.fillText(c,x,0);x+=cw[i]+sp});g.textAlign="center"}
+      g.restore();y+=sz*.74*T+gap})}
+  drawLabel();(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(drawLabel);
+  const SW=400,SH=600,MOUTH=255/SH,src=document.createElement("canvas");src.width=SW;src.height=SH;const sx=src.getContext("2d");
+  let seed=11;const rr=()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+  const Rl=y=>{if(y>=290)return 58;if(y<=232)return 28;const t=(y-232)/58;return 28+30*t*t*(3-2*t)};
+  const papers=[];
+  for(let i=0;i<150;i++){const y=262+Math.pow(rr(),.9)*208;papers.push({y,r:Rl(y)*Math.sqrt(rr()),a:rr()*6.283,psi:rr()*6.283,w:20+rr()*8,h:13+rr()*5,roll:rr()*1.2-.6,ph:rr()*6.28,tw:i%13===0})}
+  for(let i=0;i<7;i++)papers.push({y:206+rr()*18,r:24*Math.sqrt(rr()),a:rr()*6.283,psi:rr()*6.283,w:22+rr()*6,h:14+rr()*4,roll:rr()*1.6-.8,ph:rr()*6.28,tw:i%2===0});
+  const body=c=>{c.beginPath();c.moveTo(158,225);c.bezierCurveTo(158,245,134,250,132,285);c.lineTo(132,452);c.quadraticCurveTo(132,480,160,480);c.lineTo(240,480);c.quadraticCurveTo(268,480,268,452);c.lineTo(268,285);c.bezierCurveTo(266,250,242,245,242,225);c.closePath()};
+  const gray=v=>{const g=Math.round(255*Math.max(0,Math.min(1,v)));return `rgb(${g},${g},${g})`};
+  let theta=.5,ex=0,exFrom=0,exTo=0,exT0=-1e9,glow=0,flights=[],bag=[],last=-1,cur=null;const seen=new Set();
+  const IDLE=.4;
+  function scene(T){
+    sx.setTransform(1,0,0,1,0,0);sx.fillStyle="#000";sx.fillRect(0,0,SW,SH);
+    sx.save();sx.translate(0,118);sx.translate(200,500);sx.scale(1.32,1.32);sx.translate(-200,-500);
+    sx.fillStyle="rgba(255,255,255,.22)";sx.beginPath();sx.ellipse(200,484,92,9,0,0,7);sx.fill();
+    body(sx);sx.fillStyle="#141414";sx.fill();
+    sx.save();body(sx);sx.clip();
+    const th=theta+ex,items=papers.map(p=>{const px=p.r*Math.cos(p.a),pz=p.r*Math.sin(p.a);return{p,X:px*Math.cos(th)+pz*Math.sin(th),Z:-px*Math.sin(th)+pz*Math.cos(th)}});
+    items.sort((a,b)=>a.Z-b.Z);
+    items.forEach(({p,X,Z})=>{
+      const face=Math.max(.22,Math.abs(Math.cos(p.psi+th))),v=Math.min(1,(.68+.32*(Z+60)/120)*(p.tw?.84+.16*Math.sin(T/1000*2.2+p.ph):.97)+glow*.35);
+      const w=p.w*face;sx.save();sx.translate(200+X,p.y);sx.rotate(p.roll);sx.fillStyle=gray(v);sx.fillRect(-w/2,-p.h/2,w,p.h);
+      if(face>.55){sx.fillStyle="rgba(0,0,0,.4)";sx.fillRect(-w/2+3,-p.h*.12,w-6,1.5);sx.fillRect(-w/2+3,p.h*.2,w*.6,1.5)}sx.restore()});
+    sx.restore();
+    for(let k=0;k<3;k++){const ph=th+k*2.094+.5,z=Math.cos(ph);if(z>0){sx.fillStyle=`rgba(255,255,255,${.4*z})`;sx.fillRect(200+66*Math.sin(ph)-1.5,296,3,150)}}
+    body(sx);sx.strokeStyle=gray(1);sx.lineWidth=5+glow*2;sx.stroke();
+    sx.strokeStyle=gray(.9);sx.lineWidth=3;sx.beginPath();sx.ellipse(200,225,42,5,0,0,7);sx.stroke();
+    sx.fillStyle="rgba(255,255,255,.5)";sx.fillRect(150,300,6,120);sx.fillRect(250,310,4,60);
+    sx.restore();
+    flights.forEach(f=>{const u=(T-f.t0)/800;if(u<0||u>1)return;
+      for(let k=0;k<14;k++){const a=k*.55+f.t0%6,rad=u*(40+(k%4)*16),al=Math.max(0,1-u*1.5);sx.fillStyle=`rgba(255,255,255,${al})`;sx.fillRect(200+Math.cos(a)*rad*1.1,MOUTH*SH-Math.abs(Math.sin(a))*rad*1.2,3.2,3.2)}})
+  }
+  const lsrc=document.createElement("canvas");lsrc.width=SW;lsrc.height=SH;const lx=lsrc.getContext("2d"),lsm=document.createElement("canvas");lsm.width=COLS;lsm.height=ROWS;const lmx=lsm.getContext("2d",{willReadFrequently:true});
+  const LETTER=(R.indexOf("@")*HUES+7)*LEVELS+LEVELS;
+  function labelScene(){
+    lx.setTransform(1,0,0,1,0,0);lx.fillStyle="#000";lx.fillRect(0,0,SW,SH);
+    lx.save();lx.translate(0,118);lx.translate(200,500);lx.scale(1.32,1.32);lx.translate(-200,-500);body(lx);lx.clip();
+    const th=theta+ex;
+    for(const off of [0,Math.PI]){const a0=th+off;
+      for(let xs=-66;xs<66;xs++){const psi=Math.asin((xs+.5)/66);let rel=psi-a0;rel=Math.atan2(Math.sin(rel),Math.cos(rel));const u=rel*66;if(Math.abs(u)>=LTW/2)continue;
+        lx.drawImage(lab,LTW/2+u,0,1,LTH,200+xs,300,1.4,LTH)}}
+    lx.restore();
+  }
+  const small=document.createElement("canvas");small.width=COLS;small.height=ROWS;const mx=small.getContext("2d",{willReadFrequently:true});
+  const prev=new Int32Array(COLS*ROWS);
+  function frame(T){
+    scene(T);labelScene();mx.drawImage(src,0,0,COLS,ROWS);lmx.drawImage(lsrc,0,0,COLS,ROWS);const d=mx.getImageData(0,0,COLS,ROWS).data,e=lmx.getImageData(0,0,COLS,ROWS).data,gam=.5-.1*glow;
+    for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){
+      const n=y*COLS+x,o=n*4,lum=(d[o]*.3+d[o+1]*.59+d[o+2]*.11)/255;let code=0;
+      if(lum>.03){const lm=Math.pow(lum,gam);let c=Math.floor(lm*(L-1));if(c>0){if(c>=L)c=L-1;const q=Math.min(.999,lm)*HUES,h=Math.floor(q),v=Math.min(LEVELS-1,Math.floor((q-h)*LEVELS));code=(c*HUES+h)*LEVELS+v+1}}
+      if(e[o+2]>140)code=e[o]>70?LETTER:0;
+      if(code!==prev[n]){prev[n]=code;cx.clearRect(x*gw,y*gh,gw,gh);
+        if(code){const k=code-1,v=k%LEVELS,h=Math.floor(k/LEVELS)%HUES,c=Math.floor(k/(LEVELS*HUES));cx.drawImage(atlas,c*gw,(h*LEVELS+v)*gh,gw,gh,x*gw,y*gh,gw,gh)}}}
+  }
+  let on=false,running=false,lastT=0,lastF=0;
+  function loop(T){
+    const spinning=T-exT0<1500;
+    if(!on&&!spinning&&glow<=0&&!flights.length){running=false;return}
+    const dt=Math.min(.05,(T-lastF)/1000||0);
+    if(T-lastT>(spinning||glow>0||flights.length?0:30)){
+      lastT=T;lastF=T;flights=flights.filter(f=>T-f.t0<900);
+      if(!calm){theta+=IDLE*dt;const k=Math.min(1,(T-exT0)/1500);ex=exFrom+(exTo-exFrom)*(1-Math.pow(1-k,3));glow=Math.max(0,glow-dt*1.1)}
+      frame(T)}
+    requestAnimationFrame(loop)}
+  const kick=()=>{if(!running){running=true;lastF=performance.now();requestAnimationFrame(loop)}};
+  const flyer=(text,n)=>{
+    const p=el("div","flyer"),sh=el("div","sheet",text),seal=el("span","seal",String(n));sh.dir="auto";
+    const tp=[],bt=[];for(let x=0;x<=100;x+=4){tp.push(`${x}% ${(Math.random()*3.5).toFixed(1)}px`);bt.push(`${100-x}% calc(100% - ${(Math.random()*3.5).toFixed(1)}px)`)}
+    sh.style.clipPath=`polygon(${tp.concat(bt).join(",")})`;
+    p.append(sh,seal);p.setAttribute("role","status");return p};
+  function paper(i){
+    const p=flyer(CONTENT.reasons[i],seen.size);wrap.append(p);
+    if(cur){const old=cur;if(calm)old.remove();else old.animate([{opacity:1,transform:"translateX(-50%) rotate(-1.5deg)"},{opacity:0,transform:"translateX(-50%) translateY(-40px) rotate(-6deg) scale(.96)"}],{duration:380,easing:"ease-in",fill:"forwards"}).onfinish=()=>old.remove()}
+    cur=p;if(calm)return;
+    const dy0=cv.getBoundingClientRect().height*MOUTH-(6+p.offsetHeight/2),N=48,kf=[],back=u=>1+2.35*Math.pow(u-1,3)+1.35*Math.pow(u-1,2);
+    for(let k=0;k<N;k++){const u=k/(N-1),e=1-Math.pow(1-u,3),x=26*Math.sin(e*Math.PI)*(1-e*.2),sc=Math.max(.05,.28+.72*back(u)),rot=-1.5-12*(1-e);
+      kf.push({transform:`translate3d(calc(-50% + ${x.toFixed(1)}px),${(dy0*(1-e)).toFixed(1)}px,0) rotate(${rot.toFixed(2)}deg) scale(${sc.toFixed(3)})`,opacity:Math.min(1,u/.12),offset:u})}
+    p.animate(kf,{duration:950,easing:"linear"});
+  }
+  jar.onclick=()=>{
+    if(!bag.length){bag=shuffle(CONTENT.reasons.map((_,i)=>i));if(bag[bag.length-1]===last)bag.unshift(bag.pop())}
+    const i=bag.pop();last=i;seen.add(i);
+    $("#found").textContent=seen.size>=total?"You found all "+total:seen.size+" of "+total+" found";
+    paper(i);
+    if(!calm){exFrom=ex;exTo=exTo+6.2832;exT0=performance.now();glow=1;flights.push({t0:performance.now()});kick();
+      $("#jarglow").animate([{opacity:0},{opacity:1,offset:.18},{opacity:0}],{duration:1300,easing:"ease-out"})}};
+  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>frame(performance.now()));
+  if(!calm)new IntersectionObserver(es=>{const was=on;on=es[0].isIntersecting;if(on&&!was)kick()},{threshold:.05}).observe(cv);
+})();
+
+
+</script>
